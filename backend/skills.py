@@ -39,7 +39,7 @@ SKILLS = {
     "mongodb": ["mongodb", "mongo"],
     "firebase": ["firebase"],
     # tools and cloud
-    "git": ["git"],
+    "git": ["git", "github"],
     "github": ["github"],
     "docker": ["docker"],
     "kubernetes": ["kubernetes", "k8s"],
