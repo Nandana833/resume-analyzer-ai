@@ -1,49 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+
 :root {
-  --bg: #f5f6fa;
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --track: #e5e7eb;
-  --primary: #4f46e5;
-  --btn: #4f46e5;
-  --btn-hover: #4338ca;
-  --primary-soft: #eef2ff;
-  --good-bg: #dcfce7;
-  --good-text: #166534;
-  --bad-bg: #fee2e2;
-  --bad-text: #991b1b;
-  --neutral-bg: #e5e7eb;
-  --neutral-text: #374151;
-  --shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --card: #fffefa;
+  --text: #202923;
+  --muted: #727b72;
+  --border: #dedfd6;
+  --track: #e8e9e1;
+  --primary: #315b48;
+  --btn: #315b48;
+  --btn-hover: #244635;
+  --primary-soft: #e7eee8;
+  --good-bg: #e6efe7;
+  --good-text: #315b48;
+  --bad-bg: #f7e8e3;
+  --bad-text: #984f3c;
+  --warn-bg: #f4edda;
+  --warn-text: #856a2c;
+  --neutral-bg: #eeeee8;
+  --neutral-text: #59645b;
+  --shadow: 0 2px 10px rgba(31, 41, 35, .035);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 [data-theme="dark"] {
-  --bg: #0f1117;
-  --card: #1a1d27;
-  --text: #f3f4f6;
-  --muted: #9ca3af;
-  --border: #2a2e3b;
-  --track: #2a2e3b;
-  --primary: #818cf8;
-  --btn: #6366f1;
-  --btn-hover: #818cf8;
-  --primary-soft: #232650;
-  --good-bg: #14532d;
-  --good-text: #bbf7d0;
-  --bad-bg: #7f1d1d;
-  --bad-text: #fecaca;
-  --neutral-bg: #2a2e3b;
-  --neutral-text: #d1d5db;
+  color-scheme: dark;
+  --bg: #171c19;
+  --card: #202722;
+  --text: #eff1e9;
+  --muted: #a0aa9f;
+  --border: #39443c;
+  --track: #39443c;
+  --primary: #9bc1a7;
+  --btn: #426d54;
+  --btn-hover: #527f64;
+  --primary-soft: #293a30;
+  --good-bg: #293d30;
+  --good-text: #b7d4bd;
+  --bad-bg: #482d29;
+  --bad-text: #e9b5a7;
+  --warn-bg: #433b28;
+  --warn-text: #e4cb86;
+  --neutral-bg: #303933;
+  --neutral-text: #c6cec5;
   --shadow: none;
 }
 
 * { box-sizing: border-box; }
-
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-width: 320px;
   background: var(--bg);
   color: var(--text);
-  transition: background 0.2s, color 0.2s;
+  transition: background .2s, color .2s;
 }
+button, input, textarea { font: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 3px;
+}
+::selection { background: #d9e6da; color: #202923; }
