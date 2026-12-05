@@ -1,81 +1,48 @@
+import os
 import re
 from preprocess import clean_text
 
-# canonical skill name -> other ways people write it
-SKILLS = {
-    # languages
-    "python": ["python"],
-    "javascript": ["javascript", "js", "es6"],
-    "typescript": ["typescript"],
-    "java": ["java"],
-    "c++": ["c++"],
-    "c#": ["c#"],
-    "php": ["php"],
-    "sql": ["sql"],
-    # frontend
-    "html": ["html", "html5"],
-    "css": ["css", "css3"],
-    "react": ["react", "react.js", "reactjs"],
-    "react native": ["react native"],
-    "angular": ["angular", "angularjs"],
-    "vue": ["vue", "vue.js", "vuejs"],
-    "next.js": ["next.js", "nextjs"],
-    "tailwind": ["tailwind", "tailwind css"],
-    "bootstrap": ["bootstrap"],
-    "redux": ["redux"],
-    "responsive design": ["responsive design", "responsive web"],
-    # backend
-    "node.js": ["node.js", "nodejs", "node"],
-    "express": ["express", "express.js"],
-    "fastapi": ["fastapi"],
-    "flask": ["flask"],
-    "django": ["django"],
-    "rest api": ["rest api", "rest apis", "restful", "restful api"],
-    "graphql": ["graphql"],
-    "wordpress": ["wordpress"],
-    # databases
-    "mysql": ["mysql"],
-    "postgresql": ["postgresql", "postgres"],
-    "mongodb": ["mongodb", "mongo"],
-    "firebase": ["firebase"],
-    # tools and cloud
-    "git": ["git", "github"],
-    "github": ["github"],
-    "docker": ["docker"],
-    "kubernetes": ["kubernetes", "k8s"],
-    "aws": ["aws", "amazon web services"],
-    "azure": ["azure"],
-    "linux": ["linux"],
-    "ci/cd": ["ci/cd", "cicd"],
-    "figma": ["figma"],
-    "postman": ["postman"],
-    # AI / data
-    "machine learning": ["machine learning", "ml"],
-    "deep learning": ["deep learning"],
-    "nlp": ["nlp", "natural language processing"],
-    "computer vision": ["computer vision"],
-    "opencv": ["opencv"],
-    "tensorflow": ["tensorflow"],
-    "pytorch": ["pytorch"],
-    "scikit-learn": ["scikit-learn", "sklearn"],
-    "pandas": ["pandas"],
-    "numpy": ["numpy"],
-    "data analysis": ["data analysis", "data analytics"],
-    # practices
-    "agile": ["agile", "scrum"],
-    "unit testing": ["unit testing", "jest", "pytest"],
-}
+SKILLS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "skills_list.txt")
+
+
+def load_skills(path=SKILLS_FILE):
+    skills = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            name, _, aliases = line.partition("|")
+            name = name.strip()
+            alias_list = [a.strip() for a in aliases.split(",") if a.strip()]
+            skills[name] = [name] + alias_list
+    return skills
 
 
 def _build_pattern(alias):
-    # the boundary rules keep "java" from matching inside "javascript"
-    # and keep "c++" and "node.js" intact
+    # clean the alias the same way the text is cleaned,
+    # so "ci/cd" and "scikit-learn" can actually match
+    alias = clean_text(alias)
     return re.compile(r"(?<![a-z0-9+#.])" + re.escape(alias) + r"(?![a-z0-9+#])")
 
 
+def _combined_pattern(aliases):
+    # one pattern per skill, longest alias first, so "react.js" counts once
+    cleaned = sorted({clean_text(a) for a in aliases if clean_text(a)}, key=len, reverse=True)
+    body = "|".join(re.escape(a) for a in cleaned)
+    return re.compile(r"(?<![a-z0-9+#.])(?:" + body + r")(?![a-z0-9+#])")
+
+
+SKILLS = load_skills()
 PATTERNS = {
     skill: [_build_pattern(alias) for alias in aliases]
     for skill, aliases in SKILLS.items()
+}
+COUNT_PATTERNS = {skill: _combined_pattern(aliases) for skill, aliases in SKILLS.items()}
+
+SOFT_SKILLS = {
+    "communication", "problem solving", "teamwork",
+    "leadership", "time management", "critical thinking",
 }
 
 
@@ -88,6 +55,11 @@ def extract_skills(text):
     return found
 
 
+def count_skills(text, skills):
+    cleaned = clean_text(text)
+    return {s: len(COUNT_PATTERNS[s].findall(cleaned)) for s in skills}
+
+
 def analyze_skills(resume_text, jd_text):
     resume_skills = extract_skills(resume_text)
     jd_skills = extract_skills(jd_text)
@@ -96,10 +68,11 @@ def analyze_skills(resume_text, jd_text):
     missing = jd_skills - resume_skills
     extra = resume_skills - jd_skills
 
-    if jd_skills:
-        coverage = round(len(matched) / len(jd_skills) * 100, 2)
-    else:
-        coverage = 0.0
+    # coverage counts technical skills only; soft skills still appear in the lists.
+    # If the job lists only soft skills, fall back to counting everything.
+    hard_jd = jd_skills - SOFT_SKILLS
+    basis = hard_jd if hard_jd else jd_skills
+    coverage = round(len(matched & basis) / len(basis) * 100, 2) if basis else 0.0
 
     return {
         "matched": sorted(matched),

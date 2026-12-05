@@ -1,0 +1,131 @@
+# ---------- languages ----------
+python
+javascript | js, es6, ecmascript
+typescript | ts
+java
+c++ | cpp
+c# | csharp
+php
+sql
+html | html5
+css | css3
+sass | scss
+golang
+kotlin
+swift
+dart
+ruby
+rust
+bash | shell scripting
+
+# ---------- frontend ----------
+frontend | front end, front-end
+react | react.js, reactjs
+react native
+next.js | nextjs, next js
+angular | angularjs
+vue | vue.js, vuejs
+redux
+tailwind | tailwind css
+bootstrap
+material ui | mui
+jquery
+webpack
+responsive design | responsive web, responsive layout, mobile first
+cross browser | cross-browser compatibility
+accessibility | wcag, a11y
+
+# ---------- backend ----------
+backend | back end, back-end
+full stack | fullstack, full-stack
+node.js | nodejs, node js, node
+express | express.js, expressjs
+fastapi
+flask
+django
+spring boot
+laravel
+rest api | rest apis, restful, restful api, rest
+graphql
+websocket | websockets
+api integration | integrate apis, integrating apis, third party api
+authentication | jwt, oauth
+wordpress
+
+# ---------- databases ----------
+database | databases, dbms
+mysql
+postgresql | postgres
+mongodb | mongo
+sqlite
+redis
+firebase
+supabase
+
+# ---------- tools and cloud ----------
+git | github, gitlab, version control
+docker
+kubernetes | k8s
+aws | amazon web services
+azure
+gcp | google cloud
+linux
+ci/cd | cicd, ci cd
+nginx
+jenkins
+figma
+postman
+jira
+
+# ---------- web fundamentals ----------
+seo | search engine optimization
+web performance | page speed, website speed optimization, speed optimization, performance optimization
+hosting | web hosting, website hosting
+domains | domain name, domain names, dns
+
+# ---------- AI and data ----------
+machine learning | ml
+deep learning
+artificial intelligence | ai
+nlp | natural language processing
+computer vision
+face recognition
+opencv
+tensorflow
+pytorch
+keras
+scikit-learn | sklearn, scikit learn
+pandas
+numpy
+matplotlib
+streamlit
+hugging face | huggingface
+generative ai | genai, llm, llms, large language models
+rag | retrieval augmented generation
+prompt engineering
+data analysis | data analytics
+data visualization
+power bi | powerbi
+tableau
+ms excel | microsoft excel
+
+# ---------- practices ----------
+agile | scrum, kanban
+unit testing | jest, pytest, junit, cypress, selenium
+
+# ---------- soft skills ----------
+communication | communication skills
+problem solving | problem solving skills
+teamwork | team player, collaboration
+leadership
+time management
+critical thinking | analytical skills
+web development | website development, web developer
+
+# ---------- added for the ATS report ----------
+json
+security | secure coding, web security
+server-side | server side, serverside
+web applications | web application, web app, web apps
+user interface | user interfaces, ui
+ux | user experience
