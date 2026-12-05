@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { API_BASE } from "./config";
 
-const ANALYZE_URL = "http://127.0.0.1:8000/analyze-text";
-const BUILD_URL = "http://127.0.0.1:8000/generate-resume";
+const ANALYZE_URL = `${API_BASE}/analyze-text`;
+const BUILD_URL = `${API_BASE}/generate-resume`;
 const HEADING = "Additional Skills:";
 
 // whole-word check, so "git" does not match "digital"

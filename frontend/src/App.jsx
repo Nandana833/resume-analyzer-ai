@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Improve from "./Improve";
 import { KeywordsTab, AtsChecksTab } from "./AtsPanels";
+import { API_BASE } from "./config";
 
-const API_URL = "http://127.0.0.1:8000/analyze";
+const API_URL = `${API_BASE}/analyze`;
 
 const STEPS = [
   "Reading your resume",
@@ -169,6 +170,10 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    fetch(API_BASE + "/").catch(() => {});
+  }, []);
 
   // moves the progress steps forward while the server is working
   useEffect(() => {
