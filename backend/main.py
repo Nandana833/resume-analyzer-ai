@@ -13,9 +13,13 @@ from resume_builder import build_docx
 app = FastAPI(title="Resume Analyzer API")
 
 # lets your React app (running on a different port) call this API
+ALLOWED_ORIGINS = os.environ.get(
+    "ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=[o.strip() for o in ALLOWED_ORIGINS if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
